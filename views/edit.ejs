@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit Post</title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            MiniSocial
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/profile">
+                Profile
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <main class="edit-container">
+
+        <div class="edit-card">
+
+
+            <h1>
+                Edit Post
+            </h1>
+
+
+            <form
+                action="/post/<%= post._id %>/edit"
+                method="POST"
+            >
+
+
+                <div class="form-group">
+
+                    <label>
+                        Your Post
+                    </label>
+
+                    <textarea
+                        name="content"
+                        required
+                    ><%= post.content %></textarea>
+
+                </div>
+
+
+
+                <div class="edit-actions">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        Update Post
+                    </button>
+
+
+                    <a
+                        href="/profile"
+                        class="btn btn-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

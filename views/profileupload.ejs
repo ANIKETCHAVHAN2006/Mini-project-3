@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Profile Picture</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            MiniSocial
+        </div>
+        <div class="nav-links">
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="edit-container">
+        <div class="edit-card">
+            <h1>Upload Profile Picture</h1>
+
+            <form
+                action="/profile/upload"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+                <div class="form-group">
+                    <label>Choose Image File</label>
+                    <input
+                        type="file"
+                        name="image"
+                        accept="image/*"
+                        required
+                    >
+                </div>
+
+                <div class="edit-actions">
+                    <button type="submit" class="btn btn-primary">
+                        Upload Profile Picture
+                    </button>
+
+                    <a href="/profile" class="btn btn-secondary">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+</body>
+
+</html>

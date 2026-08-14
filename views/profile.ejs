@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Profile</title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            MiniSocial
+        </div>
+
+        <div class="nav-links">
+
+            
+            <a href="/profile">
+                Profile
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <main class="profile-container">
+
+
+        <!-- PROFILE HEADER -->
+
+        <section class="profile-header">
+
+            <div class="profile-avatar" style="overflow: hidden; padding: 0;">
+                <img
+                    src="/images/uploads/<%= user.profilepic %>"
+                    alt="Profile Picture"
+                    style="width: 100%; height: 100%; object-fit: cover;"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+                <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">
+                    <%= user.name ? user.name.charAt(0).toUpperCase() : 'U' %>
+                </div>
+            </div>
+
+
+            <div class="profile-info">
+
+                <h1>
+                    <%= user.name %>
+                </h1>
+
+                <p>
+                    @<%= user.username %>
+                </p>
+
+                <p>
+                    <%= user.email %>
+                </p>
+
+                <p>
+                    Age: <%= user.age %>
+                </p>
+
+                <a href="/profile/upload" class="btn btn-secondary" style="margin-top: 10px;">
+                    Change Profile Picture
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CREATE POST -->
+
+        <section class="create-post">
+
+            <h2 class="section-title">
+                Create a Post
+            </h2>
+
+
+            <form
+                action="/post/create"
+                method="POST"
+            >
+
+                <textarea
+                    name="content"
+                    placeholder="What's on your mind?"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Create Post
+                </button>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- POSTS -->
+
+        <section class="posts-section">
+
+            <h2 class="section-title">
+                Your Posts
+            </h2>
+
+
+            <% if (posts.length === 0) { %>
+
+                <div class="empty-posts">
+
+                    <p>
+                        You haven't created any posts yet.
+                    </p>
+
+                </div>
+
+            <% } %>
+
+
+
+            <% posts.forEach(function(post) { %>
+
+
+                <article class="post-card">
+
+
+                    <!-- POST HEADER -->
+
+                    <div class="post-header">
+
+                        <div class="post-avatar" style="overflow: hidden; padding: 0;">
+                            <% if (post.user && post.user.profilepic) { %>
+                                <img
+                                    src="/images/uploads/<%= post.user.profilepic %>"
+                                    alt="Profile Picture"
+                                    style="width: 100%; height: 100%; object-fit: cover;"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                >
+                                <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center;">
+                                    <%= post.user && post.user.name ? post.user.name.charAt(0).toUpperCase() : 'U' %>
+                                </div>
+                            <% } else { %>
+                                <%= post.user && post.user.name ? post.user.name.charAt(0).toUpperCase() : 'U' %>
+                            <% } %>
+                        </div>
+
+
+                        <div>
+
+                            <div class="post-author">
+
+                                <%= post.user ? post.user.name : "Unknown User" %>
+
+                            </div>
+
+                            <small>
+                                @<%= post.user ? post.user.username : "unknown" %>
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- POST CONTENT -->
+
+                    <div class="post-content">
+
+                        <%= post.content %>
+
+                    </div>
+
+
+
+                    <!-- LIKES -->
+
+                    <div class="post-likes">
+
+                        ❤️
+                        <%= post.likes.length %>
+                        Likes
+
+                    </div>
+
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="post-actions">
+
+
+                        <!-- LIKE -->
+
+                        <% if (
+                            post.likes.some(
+                                id =>
+                                    id.toString() ===
+                                    user._id.toString()
+                            )
+                        ) { %>
+
+
+                            <a
+                                href="/post/<%= post._id %>/like"
+                                class="btn btn-like"
+                            >
+                                Unlike
+                            </a>
+
+
+                        <% } else { %>
+
+
+                            <a
+                                href="/post/<%= post._id %>/like"
+                                class="btn btn-like"
+                            >
+                                Like
+                            </a>
+
+
+                        <% } %>
+
+
+
+                        <!-- EDIT -->
+
+                        <a
+                            href="/post/<%= post._id %>/edit"
+                            class="btn btn-edit"
+                        >
+                            Edit
+                        </a>
+
+
+
+                        <!-- DELETE -->
+
+                        <form
+                            action="/post/<%= post._id %>/delete"
+                            method="POST"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger"
+                                onclick="return confirm('Are you sure you want to delete this post?')"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+
+                </article>
+
+
+            <% }) %>
+
+
+        </section>
+
+
+    </main>
+
+</body>
+
+</html>
